@@ -4,28 +4,11 @@
   "word": "symbol",
   "rules": {
     "linkerscript": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "entry_command"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_command"
-          }
-        }
-      ]
+      "type": "REPEAT",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_command"
+      }
     },
     "entry_command": {
       "type": "SEQ",
@@ -55,6 +38,10 @@
     "_command": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "entry_command"
+        },
         {
           "type": "SYMBOL",
           "name": "assignment"

@@ -46,10 +46,7 @@ export default grammar({
   word: $ => $.symbol,
 
   rules: {
-    linkerscript: $ => seq(
-      optional($.entry_command),
-      repeat($._command),
-    ),
+    linkerscript: $ => repeat($._command),
 
     entry_command: $ => seq(
       'ENTRY',
@@ -59,6 +56,7 @@ export default grammar({
     ),
 
     _command: $ => choice(
+      $.entry_command,
       $.assignment,
       $.sections_command,
       $.memory_command,
