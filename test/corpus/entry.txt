@@ -1,0 +1,31 @@
+==================
+ENTRY at the start
+==================
+
+ENTRY(_start)
+_a = 0;
+
+---
+
+(linkerscript
+  (entry_command
+    name: (symbol))
+  (assignment
+    (symbol)
+    (number)))
+
+===========================
+ENTRY after another command
+===========================
+
+_a = 0;
+ENTRY(_a)
+
+---
+
+(linkerscript
+  (assignment
+    (symbol)
+    (number))
+  (entry_command
+    name: (symbol)))
